@@ -1,0 +1,127 @@
+/* Atur body dan html */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    /* >>> PERUBAHAN UTAMA: Atur latar belakang dan teks dasar <<< */
+    background-color: #121212; /* Warna dasar gelap (seperti Dark Mode Material Design) */
+    color: #f0f0f0; /* Warna teks dasar terang */
+}
+
+/* Three.js Canvas (Latar Belakang Penuh) */
+#webgl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+}
+
+/* GANTI DENGAN INI: Styling baru untuk card image */
+.card-img-top {
+    width: 100%;
+    /* Biarkan tinggi gambar sesuai rasio aslinya (potrait atau landscape) */
+    height: auto; 
+    object-fit: cover;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.5);
+}
+
+/* Kunci utama: Hapus kelas .h-100 pada kartu Proyek agar tingginya mengikuti konten gambar */
+/* Pastikan Anda tidak memiliki class .h-100 di HTML kartu proyek */
+
+/* Pertahankan efek hover yang sudah ada */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2), 0 5px 15px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Navbar Transparan (Memastikan teks menu terlihat di Dark Mode) */
+.navbar-dark .navbar-nav .nav-link {
+    color: #f0f0f0 !important; /* Teks menu terang */
+}
+
+.navbar-dark .navbar-toggler-icon {
+    filter: invert(1); /* Pastikan ikon burger terlihat terang */
+}
+
+/* Efek tampilan menarik: Menjadikan Navbar solid saat di-scroll */
+.navbar.scrolled {
+    background-color: rgba(0, 0, 0, 0.95) !important; /* Warna navbar yang sangat gelap saat di-scroll */
+}
+
+/* Overlay Konten (Di atas 3D) */
+.content-overlay {
+    position: relative;
+    z-index: 1; 
+}
+
+/* Efek hover pada gambar sertifikat (untuk menunjukkan bisa diklik) */
+.certificate-img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; /* Penting untuk UX */
+}
+
+.certificate-img:hover {
+    transform: scale(1.03); /* Membesar sedikit saat di-hover */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); /* Sedikit glow */
+}
+
+/* Styling tambahan untuk gambar di dalam modal */
+#modalCertificateImage {
+    max-height: 80vh; /* Batasi tinggi agar tetap nyaman di layar besar */
+    width: auto;
+    object-fit: contain;
+    /* Tambahkan animasi saat dimuat */
+    animation: fadeInZoom 0.5s ease-out;
+}
+
+@keyframes fadeInZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Styling Ikon Kontak */
+.contact-icon {
+    transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    display: inline-block;
+}
+
+/* Efek Hover Interaktif */
+.contact-item:hover .contact-icon {
+    /* Sedikit membesar */
+    transform: scale(1.15); 
+    /* Efek cahaya neon pada ikon */
+    color: #00ffff !important; 
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Mengatur ulang warna link di bagian kontak */
+.contact-item a.text-info:hover {
+    color: #00ffff !important; /* Warna neon saat link di-hover */
+}
+
+/* Styling Teks untuk Kontras (Tetap penting untuk Home Section) */
+.text-white, .text-light {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.2); /* Efek cahaya neon lembut pada teks terang */
+}
+
+/* Penyesuaian untuk menu burger yang terbuka pada ponsel */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        background-color: rgba(0, 0, 0, 0.95);
+        padding: 10px;
+    }
+}
